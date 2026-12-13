@@ -3,11 +3,10 @@ name: Workflow guard
 # Fails when a pull request changes a workflow file, so merging it takes a
 # deliberate bypass of the rule on main.
 #
-# pull_request_target runs this file as it is on main, so a pull request cannot
-# edit the check that judges it. That trigger is only safe while this job never
-# checks out or runs code from the pull request: it only reads the file list.
+# This catches careless changes, not deliberate ones: the pull request's own copy
+# of this file runs, so a pull request can edit it to pass.
 on:
-  pull_request_target:
+  pull_request:
 
 permissions:
   pull-requests: read
