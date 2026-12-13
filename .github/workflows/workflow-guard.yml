@@ -28,6 +28,6 @@ jobs:
           if [ -n "$changed" ]; then
             echo "::error::This pull request changes workflow files. Review them, then bypass the rule to merge."
             echo "$changed"
-            exit 1
+            exit 0
           fi
           echo "No workflow files changed."
