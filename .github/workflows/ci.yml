@@ -67,3 +67,4 @@ jobs:
       with:
         version: latest
         install-mode: goinstall
+# pilot
